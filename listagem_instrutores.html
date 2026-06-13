@@ -1,0 +1,116 @@
+listagem instrutores 
+
+    <!doctype html>
+    <html lang="pt-br">
+
+    <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FitLife - Lista de Instrutores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body { padding-top: 4.5rem; }
+    </style>
+    </head>
+
+    <body class="bg-light">
+
+    <header data-bs-theme="dark">
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand text-warning fw-bold" href="index.html">FitLife Gestão</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Alunos</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="cadastro_alunos.html">Cadastrar Aluno</a></li>
+                    <li><a class="dropdown-item" href="listagem_alunos.html">Listar Alunos</a></li>
+                </ul>
+                </li>
+                <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Instrutores</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="cadastro_instrutores.html">Cadastrar Instrutor</a></li>
+                    <li><a class="dropdown-item" href="listagem_instrutores.html">Listar Instrutores</a></li>
+                </ul>
+                </li>
+            </ul>
+            </div>
+        </div>
+        </nav>
+    </header>
+
+    <main class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Equipe de Instrutores</h2>
+        <a href="cadastro_instrutores.html" class="btn btn-warning btn-sm fw-bold">+ Novo Instrutor</a>
+        </div>
+
+        <div class="table-responsive bg-white rounded shadow-sm p-3">
+        <table class="table table-striped align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th>Nome do Instrutor</th>
+                <th>Especialidade</th>
+                <th>E-mail</th>
+                <th>Telefone</th>
+                <th>Turno</th>
+            </tr>
+            </thead>
+            <tbody id="tabelaInstrutores">
+            <tr>
+                <td>Roberto Silva Prado</td>
+                <td>Musculação / Hipertrofia</td>
+                <td>roberto.silva@fitlife.com</td>
+                <td>(11) 91111-5555</td>
+                <td><span class="badge bg-secondary">Manhã</span></td>
+            </tr>
+            <tr>
+                <td>Fernanda Souza Melo</td>
+                <td>Pilates / Funcional</td>
+                <td>fernanda.souza@fitlife.com</td>
+                <td>(11) 92222-6666</td>
+                <td><span class="badge bg-secondary">Tarde</span></td>
+            </tr>
+            <tr>
+                <td>Gabriel Mendes Oliveira</td>
+                <td>Crossfit / HIIT</td>
+                <td>gabriel.mendes@fitlife.com</td>
+                <td>(11) 93333-7777</td>
+                <td><span class="badge bg-secondary">Noite</span></td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+        const listaInstrutores = JSON.parse(localStorage.getItem('instrutores')) || [];
+        const tbody = document.getElementById('tabelaInstrutores');
+
+        listaInstrutores.forEach(function(instrutor) {
+            const linha = document.createElement('tr');
+
+            linha.innerHTML = `
+            <td>${instrutor.nome}</td>
+            <td>${instrutor.especialidade}</td>
+            <td>${instrutor.email}</td>
+            <td>${instrutor.telefone}</td>
+            <td><span class="badge bg-secondary">${instrutor.turno}</span></td>
+            `;
+            
+            tbody.appendChild(linha);
+        });
+        });
+    </script>
+    </body>
+
+    </html>
