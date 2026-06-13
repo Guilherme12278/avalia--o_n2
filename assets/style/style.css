@@ -1,0 +1,37 @@
+    /* Afasta o carrossel (banners) do conteúdo que vem abaixo dele */
+    .carousel {
+      margin-bottom: 4rem;
+    }
+
+    /* Posiciona os textos/botões que ficam em cima da foto do banner */
+    .carousel-caption {
+      bottom: 3rem;  /
+      z-index: 10;   
+    }
+
+    /* Define uma altura fixa padrão para os banners ficarem alinhados */
+    .carousel-item {
+      height: 32rem;
+    }
+
+    /* Centraliza e afasta os cards redondos de "Alunos" e "Instrutores" */
+    .marketing .col-lg-4 {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    /* Dá um pequeno espaçamento nas laterais do texto descritivo dos cards */
+    .marketing .col-lg-4 p {
+      margin-right: .75rem;
+      margin-left: .75rem;
+    }
+
+    /* Cria um espaço grande antes e depois das linhas divisórias (<hr>) do site */
+    .featurette-divider {
+      margin: 5rem 0;
+    }
+
+    /* Deixa as letras dos títulos grandes um pouquinho mais juntas (efeito estético) */
+    .featurette-heading {
+      letter-spacing: -.05rem;
+    }
