@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitLife - Cadastrar Aluno</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body { padding-top: 4.5rem; }
+  </style>
+</head>
+
+<body class="bg-light">
+
+  <header data-bs-theme="dark">
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand text-warning fw-bold" href="index.html">FitLife Gestão</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <ul class="navbar-nav me-auto mb-2 mb-md-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Alunos</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="cadastro_alunos.html">Cadastrar Aluno</a></li>
+                <li><a class="dropdown-item" href="listagem_alunos.html">Listar Alunos</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Instrutores</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="cadastro_instrutores.html">Cadastrar Instrutor</a></li>
+                <li><a class="dropdown-item" href="listagem_instrutores.html">Listar Instrutores</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-5" style="max-width: 600px;">
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-warning fw-bold">Novo Cadastro de Aluno</div>
+      <div class="card-body">
+        <form id="formAluno">
+          <div class="mb-3">
+            <label class="form-label">Nome Completo</label>
+            <input type="text" id="nome" class="form-control" placeholder="Digite o nome completo" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">CPF</label>
+            <input type="text" id="cpf" class="form-control" placeholder="000.000.000-00" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">E-mail</label>
+            <input type="email" id="email" class="form-control" placeholder="nome@email.com" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Telefone</label>
+            <input type="tel" id="telefone" class="form-control" placeholder="(00) 00000-0000" required />
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Plano Contratado</label>
+            <select id="plano" class="form-select" required>
+              <option value="" disabled selected>Selecione um plano</option>
+              <option value="Mensal">Mensal</option>
+              <option value="Trimestral">Trimestral</option>
+              <option value="Anual">Anual</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-warning w-100 fw-bold">Cadastrar Aluno</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.getElementById('formAluno').addEventListener('submit', function(event) {
+      event.preventDefault(); // Evita que a página recarregue antes de salvar
+
+      // Pega os valores digitados nos inputs
+      const novoAluno = {
+        nome: document.getElementById('nome').value,
+        cpf: document.getElementById('cpf').value,
+        email: document.getElementById('email').value,
+        telefone: document.getElementById('telefone').value,
+        plano: document.getElementById('plano').value
+      };
+
+      // Busca a lista atual de alunos do LocalStorage (se não existir, cria um array vazio)
+      let listaAlunos = JSON.parse(localStorage.getItem('alunos')) || [];
+      
+      // Adiciona o novo aluno no array
+      listaAlunos.push(novoAluno);
+
+      // Salva a lista atualizada de volta no LocalStorage
+      localStorage.setItem('alunos', JSON.stringify(listaAlunos));
+
+      // Redireciona o usuário para a página de listagem
+      window.location.href = 'listagem_alunos.html';
+    });
+  </script>
+</body>
+
+</html>
